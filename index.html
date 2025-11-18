@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KARAMIYA</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS STYLING */
+        /* General Reset */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden; 
+            font-family: 'Orbitron', sans-serif; /* Applied the new font */
+            color: #E0E0E0; /* Slightly off-white color */
+        }
+
+        /* 1. Full-Screen Background Container (The Image) */
+        #background-container {
+            height: 100%;
+            width: 100%;
+            /* YOUR IMAGE FILE */
+            background-image: url('azriel-kara.jpg'); 
+            background-size: cover;
+            background-position: center 20%;
+            /* Faster transition for a snappier reveal */
+            transition: filter 1s ease-out, transform 1s ease-out; 
+        }
+
+        /* 2. The Blur Effect (Initial State) */
+        .blurred #background-container {
+            /* High blur, light saturation, and a slight zoom */
+            filter: blur(25px) saturate(0.2); 
+            transform: scale(1.05); 
+        }
+
+        /* 3. Center the Start Button */
+        #controls {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+        }
+
+        #startButton {
+            padding: 20px 40px;
+            font-size: 1.5em; /* Larger button text */
+            font-weight: 600;
+            letter-spacing: 2px;
+            background: rgba(10, 10, 10, 0.7); /* Darker, more solid background */
+            border: 3px solid #E0E0E0; /* Thicker border */
+            border-radius: 8px;
+            color: #E0E0E0;
+            cursor: pointer;
+            backdrop-filter: blur(10px); 
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        #startButton:hover {
+            background: rgba(30, 30, 30, 0.8);
+            border-color: #FFFFFF;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="background-container"></div>
+
+    <div id="controls">
+        <button id="startButton">AZRIEL KARA SUSAN</button>
+    </div>
+
+    <audio id="hotel-ugly" loop preload="auto">
+        <source src="hotel-ugly.mp3" type="audio/mp3">
+    </audio>
+
+    <script>
+        // JAVASCRIPT INTERACTIVITY
+        document.addEventListener('DOMContentLoaded', () => {
+            const startButton = document.getElementById('startButton');
+            // This selects the <audio id="hotel-ugly"> element
+            const audio = document.getElementById('hotel-ugly');
+            const body = document.body;
+
+            // 1. Initial State: Apply the blur class from CSS
+            body.classList.add('blurred');
+
+            startButton.addEventListener('click', () => {
+                // 2. Attempt to play the audio
+                audio.play().then(() => {
+                    // Success: Remove the blur and hide the button
+
+                    // Reveal the background
+                    body.classList.remove('blurred');
+
+                    // Hide the interaction element
+                    startButton.style.display = 'none';
+
+                }).catch(error => {
+                    // Failure: Likely file path or format error
+                    console.error("Audio playback failed:", error);
+                    alert("Error: Audio file not found or playback failed. Check the file names in your folder.");
+                });
+            });
+        });
+    </script>
+</body>
+</html>
